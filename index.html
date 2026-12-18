@@ -7,8 +7,85 @@
   <meta name="description" content="Программа тренировок и питания на 6 месяцев: 2 тренировки в зале + 1 дома, набор массы без лишнего жира, ориентир — атлетичный силуэт в стиле Патрика Бейтмана.">
   <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="%23151210"/><text x="32" y="42" font-family="Georgia, serif" font-size="24" fill="%23fff" text-anchor="middle">BP</text></svg>'>
   <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="images/bateman.jpg">
+  <noscript><style>.intro{display:none!important}body.intro-open{overflow:auto!important}</style></noscript>
 </head>
-<body>
+<body class="intro-open">
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro__media" aria-hidden="true">
+      <img src="images/bateman.jpg" alt="" fetchpriority="high" decoding="async">
+    </div>
+    <div class="intro__veil" aria-hidden="true"></div>
+
+    <div class="intro__frame">
+      <div class="intro__top">
+        <span class="intro__brand"><span class="intro__mark">BP</span> Bateman Protocol</span>
+        <span class="intro__top-note">6-месячный протокол</span>
+      </div>
+
+      <div class="intro__center">
+        <p class="intro__kicker">Тренировки · Питание · Контроль</p>
+        <h1 class="intro__title" id="introTitle">
+          <span class="intro__line"><span>Тело</span></span>
+          <span class="intro__line intro__line--italic"><span>Бейтмана</span></span>
+        </h1>
+        <p class="intro__lead">Сухо, широко, по делу. Шесть месяцев — от первого подхода до последнего килограмма.</p>
+
+        <div class="intro__menu">
+          <div class="intro__actions intro__actions--main">
+            <a class="intro__btn intro__btn--solid" href="#overview" data-intro-program>
+              <span class="intro__btn-k">01</span>
+              <span class="intro__btn-t">Моя программа</span>
+              <span class="intro__btn-a" aria-hidden="true">→</span>
+            </a>
+            <a class="intro__btn" href="#control">
+              <span class="intro__btn-k">02</span>
+              <span class="intro__btn-t">Мой прогресс</span>
+              <span class="intro__btn-a" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="intro__section-actions" aria-label="Разделы программы">
+            <a class="intro__btn intro__section-btn" href="#program" data-program-open="training">
+              <span class="intro__btn-k">01</span>
+              <span class="intro__btn-body">
+                <span class="intro__btn-t">Тренировки</span>
+                <span class="intro__btn-sub">Месяцы · недели · дни</span>
+              </span>
+              <span class="intro__btn-a" aria-hidden="true">→</span>
+            </a>
+            <a class="intro__btn intro__section-btn" href="#program" data-program-open="nutrition">
+              <span class="intro__btn-k">02</span>
+              <span class="intro__btn-body">
+                <span class="intro__btn-t">Питание</span>
+                <span class="intro__btn-sub">Калории · меню · замены</span>
+              </span>
+              <span class="intro__btn-a" aria-hidden="true">→</span>
+            </a>
+            <a class="intro__btn intro__section-btn" href="#program" data-program-open="sleep">
+              <span class="intro__btn-k">03</span>
+              <span class="intro__btn-body">
+                <span class="intro__btn-t">Сон</span>
+                <span class="intro__btn-sub">Режим · восстановление</span>
+              </span>
+              <span class="intro__btn-a" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <button class="intro__back" type="button" data-intro-back hidden>← Назад</button>
+      </div>
+
+      <div class="intro__bottom">
+        <button class="intro__hint" id="introHint" type="button">
+          <span class="intro__hint-dot" aria-hidden="true"></span>
+          Нажмите, чтобы продолжить
+        </button>
+        <span class="intro__foot">178 см · 65 кг · 11,9%</span>
+      </div>
+    </div>
+  </div>
+
   <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
   <header class="topbar">
@@ -29,26 +106,12 @@
     </div>
 
     <nav class="nav">
-      <p class="nav__group">План</p>
-      <a href="#overview" class="is-active">01 · Обзор и цель</a>
-      <a href="#plan">02 · План по месяцам</a>
-      <a href="#week">03 · Недельный график</a>
-
-      <p class="nav__group">Тренировки</p>
-      <a href="#training">04 · Тренировка A</a>
-      <a href="#training-b">05 · Тренировка B</a>
-      <a href="#training-c">06 · Тренировка C</a>
-      <a href="#progression">07 · Прогрессия</a>
-
-      <p class="nav__group">Питание</p>
-      <a href="#nutrition">08 · Фазы и калории</a>
-      <a href="#menu">09 · День питания</a>
-      <a href="#swaps">10 · Замены и добавки</a>
-      <a href="#dinner">11 · Альтернативы ужину</a>
+      <p class="nav__group">Программа</p>
+      <a href="#overview" class="is-active">01 · Моя программа</a>
 
       <p class="nav__group">Контроль</p>
-      <a href="#control">12 · Контроль и вес</a>
-      <a href="#rules">13 · Правила</a>
+      <a href="#control">02 · Мой прогресс</a>
+      <a href="#rules">03 · Правила</a>
     </nav>
 
     <div class="side-foot">
@@ -57,7 +120,7 @@
     </div>
   </aside>
 
-  <main>
+    <main>
     <div class="content">
 
       <section id="overview" class="section section--first">
@@ -72,6 +135,204 @@
           <div class="stat"><span class="stat__k">Тренировок в неделю</span><span class="stat__v">3</span></div>
         </div>
 
+        <div class="program" id="program">
+          <div class="program__tabs" role="tablist" aria-label="Разделы программы">
+            <button class="program__tab is-active" type="button" role="tab" id="tab-training" aria-selected="true" aria-controls="panel-training" data-program-tab="training">
+              <span class="program__tab-k">01</span>
+              <span class="program__tab-t">Тренировки</span>
+              <span class="program__tab-s">Месяцы · недели · дни</span>
+            </button>
+            <button class="program__tab" type="button" role="tab" id="tab-nutrition" aria-selected="false" aria-controls="panel-nutrition" data-program-tab="nutrition" tabindex="-1">
+              <span class="program__tab-k">02</span>
+              <span class="program__tab-t">Питание</span>
+              <span class="program__tab-s">Калории · меню · замены</span>
+            </button>
+            <button class="program__tab" type="button" role="tab" id="tab-sleep" aria-selected="false" aria-controls="panel-sleep" data-program-tab="sleep" tabindex="-1">
+              <span class="program__tab-k">03</span>
+              <span class="program__tab-t">Сон</span>
+              <span class="program__tab-s">Режим · восстановление</span>
+            </button>
+          </div>
+
+          <div class="program__panels">
+            <div class="program__panel is-active" id="panel-training" role="tabpanel" aria-labelledby="tab-training" data-program-panel="training">
+              <div class="train-view is-active" id="trainMonths">
+                <div class="program__intro">
+                  <p class="eyebrow">Шаг 1 · месяц</p>
+                  <h2>Тренировочный цикл</h2>
+                  <p class="section-lead">Выберите месяц — откроются недели. Внутри недели видно каждый день: где зал, где дом, а где восстановление.</p>
+                </div>
+
+                <div class="months" id="monthsGrid"></div>
+
+                <div class="block-legend" aria-label="Тренировочные блоки">
+                  <div class="block-legend__item"><span class="badge">Блок 1</span><p>Недели 1–8 · техника и база</p></div>
+                  <div class="block-legend__item"><span class="badge">Блок 2</span><p>Недели 10–17 · объём и интенсивность</p></div>
+                  <div class="block-legend__item"><span class="badge">Блок 3</span><p>Недели 19–26 · сила и мини-сушка</p></div>
+                </div>
+
+                <div class="callout"><strong>Как прогрессировать.</strong> Сначала техника и верх диапазона повторений, потом вес: +2,5 кг на верх тела и +5 кг на низ. Разгрузочные недели 9 и 18 — обязательная часть плана, а не пропуск.</div>
+              </div>
+
+              <div class="train-view" id="trainWeeks" hidden>
+                <button class="back-btn" type="button" id="weeksBack">← Все месяцы</button>
+                <div class="program__intro">
+                  <p class="eyebrow" id="weeksEyebrow">Месяц 1</p>
+                  <h2 id="weeksTitle">Недели 1–4</h2>
+                  <p class="section-lead" id="weeksLead">Техника, режим и первый рабочий вес.</p>
+                </div>
+                <div class="weeks" id="weeksGrid"></div>
+                <div class="callout" id="weeksNote"><strong>Ориентир.</strong> Средний вес за неделю важнее одного утреннего измерения.</div>
+              </div>
+            </div>
+
+            <div class="program__panel" id="panel-nutrition" role="tabpanel" aria-labelledby="tab-nutrition" data-program-panel="nutrition" hidden>
+              <div class="program__intro">
+                <p class="eyebrow">Вкладка 02</p>
+                <h2>Питание</h2>
+                <p class="section-lead">Набор без лишнего жира: белок 2,2–2,5 г/кг, жиры ~1 г/кг, остальное — углеводы. Вода 2–2,5 л в день.</p>
+              </div>
+
+              <div class="phase-grid">
+                <article class="phase-card">
+                  <span class="phase-card__k">Недели 1–12</span>
+                  <h3>Набор</h3>
+                  <span class="phase-card__v">2700–2800 <small>ккал</small></span>
+                  <span class="phase-card__meta">Б 180–190 · Ж 80 · У 300–330</span>
+                </article>
+                <article class="phase-card">
+                  <span class="phase-card__k">Недели 13–22</span>
+                  <h3>Набор+</h3>
+                  <span class="phase-card__v">2900–3000 <small>ккал</small></span>
+                  <span class="phase-card__meta">Б 180–190 · Ж 85 · У 350–380</span>
+                </article>
+                <article class="phase-card">
+                  <span class="phase-card__k">Недели 23–26</span>
+                  <h3>Мини-сушка</h3>
+                  <span class="phase-card__v">2350 <small>ккал</small></span>
+                  <span class="phase-card__meta">Б 185 · Ж 65 · У 250–260</span>
+                </article>
+              </div>
+
+              <div class="panel-block">
+                <div class="panel-block__head">
+                  <h3>Меню на день</h3>
+                  <span class="badge">≈ 2775 ккал</span>
+                </div>
+                <p class="muted">Шесть приёмов пищи. Порции — ориентир, ±10% по калориям допустимо.</p>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>Приём</th><th>Время</th><th>Состав</th><th>Ккал</th><th>Б</th><th>Ж</th><th>У</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Завтрак</td><td>7:30</td><td>Овсянка 70 г + молоко 1,5% 200 мл + 2 яйца + банан</td><td>615</td><td>30</td><td>19</td><td>81</td></tr>
+                      <tr><td>Перекус</td><td>11:00</td><td>Творог 5% 200 г + грецкие орехи 15 г + яблоко</td><td>410</td><td>34</td><td>19</td><td>29</td></tr>
+                      <tr><td>Обед</td><td>14:00</td><td>Курица 180 г + рис 80 г (сухой) + овощи 200 г + оливковое масло 10 г</td><td>720</td><td>51</td><td>18</td><td>70</td></tr>
+                      <tr><td>Перекус</td><td>17:00</td><td>Хлеб цельнозерновой 50 г + индейка 70 г + мёд 10 г</td><td>230</td><td>16</td><td>4</td><td>30</td></tr>
+                      <tr><td>После тренировки</td><td>19:30</td><td>Протеин 30 г + банан</td><td>205</td><td>25</td><td>2</td><td>24</td></tr>
+                      <tr><td>Ужин</td><td>21:00</td><td>Лосось 160 г + картофель 250 г + овощи + масло 5 г</td><td>595</td><td>39</td><td>24</td><td>55</td></tr>
+                      <tr class="row-total"><td colspan="2">Итого</td><td>≈ 2700–2800 ккал</td><td>≈ 2775</td><td>195</td><td>86</td><td>289</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="muted">Если вес растёт быстрее 0,4 кг в неделю — уберите 100–150 ккал из углеводов.</p>
+              </div>
+
+              <div class="panel-block">
+                <h3>Замены продуктов</h3>
+                <div class="swaps">
+                  <div class="swap"><span class="swap__k">Белок</span><p>Курица · индейка · рыба · креветки · тофу + яйца</p></div>
+                  <div class="swap"><span class="swap__k">Углеводы</span><p>Рис · гречка · макароны из твёрдых сортов · картофель</p></div>
+                  <div class="swap"><span class="swap__k">Молочка</span><p>Творог · греческий йогурт · протеин</p></div>
+                  <div class="swap"><span class="swap__k">Жиры</span><p>Орехи · авокадо · оливковое масло</p></div>
+                </div>
+              </div>
+
+              <details class="fold" open>
+                <summary>Добавки</summary>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Добавка</th><th>Доза</th><th>Когда</th><th>Зачем</th></tr></thead>
+                    <tbody>
+                      <tr><td>Креатин моногидрат</td><td>5 г</td><td>Ежедневно, время не важно</td><td>Сила и объём мышц</td></tr>
+                      <tr><td>Витамин D</td><td>2000 МЕ</td><td>Утром с едой</td><td>Гормоны, иммунитет</td></tr>
+                      <tr><td>Омега-3</td><td>1–2 г</td><td>С едой</td><td>Восстановление, суставы</td></tr>
+                      <tr><td>Кофеин</td><td>100–200 мг</td><td>За 30–40 мин до тренировки</td><td>Работоспособность</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="muted">Всё остальное — еда. Протеин — удобство, а не необходимость.</p>
+              </details>
+
+              <details class="fold">
+                <summary>Альтернативы ужину</summary>
+                <p class="muted">Оставляем гарнир (картофель 250 г или рис/гречка + овощи + 5 г масла ≈ 295 ккал) и меняем белковую часть.</p>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Вариант</th><th>Порция</th><th>Ккал</th><th>Белок</th><th>Жиры</th><th>Комментарий</th></tr></thead>
+                    <tbody>
+                      <tr><td>Куриная грудка</td><td>200 г</td><td>330</td><td>46</td><td>7</td><td>База; фольга или гриль</td></tr>
+                      <tr><td>Индейка (филе)</td><td>200 г</td><td>300</td><td>44</td><td>4</td><td>Добавить 10 г масла или авокадо</td></tr>
+                      <tr><td>Треска, судак, минтай</td><td>300 г</td><td>240</td><td>54</td><td>2</td><td>Тощий белок — обязательно +жир</td></tr>
+                      <tr><td>Скумбрия</td><td>150 г</td><td>370</td><td>30</td><td>26</td><td>Омега-3, 2–3 раза в неделю</td></tr>
+                      <tr><td>Креветки</td><td>250 г</td><td>250</td><td>48</td><td>3</td><td>5 минут на сковороде</td></tr>
+                      <tr><td>Тунец консервированный</td><td>2 банки, ~240 г</td><td>280</td><td>56</td><td>6</td><td>Дешёвый вариант, добавить овощи</td></tr>
+                      <tr><td>Омлет: 4 яйца + творог 5%</td><td>100 г творога</td><td>400</td><td>37</td><td>25</td><td>1–2 раза в неделю, не чаще</td></tr>
+                      <tr><td>Тофу + семечки</td><td>250 г + 10 г</td><td>380</td><td>40</td><td>26</td><td>Растительная альтернатива</td></tr>
+                      <tr><td>Свинина (карбонад)</td><td>180 г</td><td>290</td><td>38</td><td>14</td><td>Нежирная часть, без сала</td></tr>
+                      <tr><td>Творог 5% + орехи</td><td>250 г + 20 г</td><td>410</td><td>42</td><td>24</td><td>«Ленивый» ужин, казеин на ночь</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+
+              <div class="callout"><strong>Правило сушки.</strong> На сушке не убирайте силовые: вес в базовых упражнениях должен почти сохраниться. Уходят жир и вода, а не мышцы.</div>
+            </div>
+
+            <div class="program__panel" id="panel-sleep" role="tabpanel" aria-labelledby="tab-sleep" data-program-panel="sleep" hidden>
+              <div class="program__intro">
+                <p class="eyebrow">Вкладка 03</p>
+                <h2>Сон и восстановление</h2>
+                <p class="section-lead">Мышцы растут не в зале, а во сне. Восемь часов — не пожелание, а часть тренировочного плана.</p>
+              </div>
+
+              <div class="sleep-grid">
+                <article class="sleep-card"><span class="sleep-card__k">01 · Длительность</span><h3>8 часов сна</h3><p>7,5–9 часов в постели. Ложитесь и вставайте в одно и то же время, включая выходные.</p></article>
+                <article class="sleep-card"><span class="sleep-card__k">02 · Режим</span><h3>Подъём в 7:00</h3><p>Отбой в 22:30–23:00. Стабильный график сильнее любых добавок для восстановления.</p></article>
+                <article class="sleep-card"><span class="sleep-card__k">03 · Свет</span><h3>Тёмная комната</h3><p>За час до сна — тёплый свет и без экранов. Телефон — вне спальни или в авиарежиме.</p></article>
+                <article class="sleep-card"><span class="sleep-card__k">04 · Кофеин</span><h3>До 14:00</h3><p>Кофеин живёт в организме 6–8 часов. После обеда — вода, чай без кофеина.</p></article>
+                <article class="sleep-card"><span class="sleep-card__k">05 · Еда</span><h3>Ужин за 2–3 часа</h3><p>Тяжёлая еда и алкоголь ухудшают глубокий сон. Алкоголь на программе — нет.</p></article>
+                <article class="sleep-card"><span class="sleep-card__k">06 · Температура</span><h3>18–20 °C</h3><p>Прохладная, тихая и тёмная комната. Беруши и маска — рабочие инструменты, не слабость.</p></article>
+              </div>
+
+              <div class="panel-block">
+                <h3>Сон и тренировки</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Сон</th><th>Что делать с тренировкой</th><th>Восстановление</th></tr></thead>
+                    <tbody>
+                      <tr><td>8–9 часов</td><td>Работаем по плану, можно добавлять вес</td><td>Норма</td></tr>
+                      <tr><td>7–8 часов</td><td>План без изменений, следим за техникой</td><td>Достаточно</td></tr>
+                      <tr><td>6–7 часов</td><td>Убрать 1 подход в базовых, не идти на рекорд</td><td>Снижено</td></tr>
+                      <tr><td>Меньше 6 часов</td><td>Только лёгкая тренировка или перенос на следующий день</td><td>Плохое</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="callout"><strong>Правило восстановления.</strong> Если плохой сон повторяется 2–3 дня, приоритет — сон и углеводы, а не дополнительный объём. Одна пропущенная тренировка не сломает план, хронический недосып — сломает.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="control" class="section">
+        <p class="eyebrow">Мой прогресс</p>
+        <h2>Контроль и вес</h2>
+        <p class="section-lead">Оценивайте среднее за неделю и тренд за 3–4 недели. Одно измерение ничего не значит.</p>
+
+        <h3 class="subhead">Цель на 6 месяцев</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -90,239 +351,8 @@
         <div class="callout">
           <strong>Честно о сроках.</strong> Бейтман — это ~80 кг при 183 см и 8–10% жира. За 6 месяцев реально добавить 4–5 кг мышц и выйти на 69–71 кг при 10% жира: силуэт станет заметно атлетичнее. Полный «образ» — 12–18 месяцев. Акценты: средние дельты, верх груди, широчайшие и талия; ноги — для пропорций.
         </div>
-      </section>
 
-      <section id="plan" class="section">
-        <p class="eyebrow">Макроцикл</p>
-        <h2>План по месяцам</h2>
-        <p class="section-lead">Три тренировочных блока, две разгрузочные недели и мини-сушка в конце. Ориентир по весу — среднее за неделю, а не одно утреннее измерение.</p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Месяц</th><th>Недели</th><th>Вес (цель)</th><th>Ккал/день</th><th>Блок</th><th>Акцент</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>1</td><td>1–4</td><td>65 → 66,2</td><td>2750</td><td><span class="badge">Блок 1</span></td><td>Техника, режим</td></tr>
-              <tr><td>2</td><td>5–8</td><td>66,2 → 67,4</td><td>2750</td><td><span class="badge">Блок 1</span></td><td>Рост рабочих весов</td></tr>
-              <tr><td>3</td><td>9–12</td><td>67,4 → 68,5</td><td>2800</td><td><span class="badge">Блок 2</span></td><td>Разгрузка (9) и объём</td></tr>
-              <tr><td>4</td><td>13–17</td><td>68,5 → 69,7</td><td>2950</td><td><span class="badge">Блок 2</span></td><td>Объём и интенсивность</td></tr>
-              <tr><td>5</td><td>18–22</td><td>69,7 → 71,0</td><td>3000</td><td><span class="badge">Блок 3</span></td><td>Разгрузка (18) и сила</td></tr>
-              <tr><td>6</td><td>23–26</td><td>71,0 → 69,5</td><td>2350</td><td><span class="badge">Блок 3</span></td><td>Мини-сушка, рельеф</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout"><strong>Разгрузка (недели 9 и 18):</strong> те же упражнения, 2 подхода вместо 4, вес −20%. Нужна суставам и нервной системе.</div>
-      </section>
-
-      <section id="week" class="section">
-        <p class="eyebrow">Микроцикл</p>
-        <h2>Недельный график</h2>
-        <p class="section-lead">Понедельник и среда — зал, выходные — дом. Кардио лёгкое: оно не должно мешать восстановлению.</p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>День</th><th>Активность</th><th>Длительность</th><th>Заметка</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Пн</td><td><strong>Тренировка A</strong> · зал</td><td>70 мин</td><td>Жимы + квадрицепс</td></tr>
-              <tr><td>Вт</td><td>LISS-кардио</td><td>25–30 мин</td><td>Ходьба в горку или велотренажёр</td></tr>
-              <tr><td>Ср</td><td><strong>Тренировка B</strong> · зал</td><td>70 мин</td><td>Тяги + задняя цепь</td></tr>
-              <tr><td>Чт</td><td>LISS-кардио</td><td>25–30 мин</td><td>Пульс 110–130</td></tr>
-              <tr><td>Пт или Сб</td><td><strong>Тренировка C</strong> · дом</td><td>50–60 мин</td><td>Только турник и вес тела</td></tr>
-              <tr><td>Ежедневно</td><td>Шаги</td><td>8–10 тыс.</td><td>Сон — 8 часов</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <div id="training-group">
-        <div class="block-bar">
-          <span class="block-bar__label">Подходы для</span>
-          <div class="segmented" role="group" aria-label="Выбор тренировочного блока">
-            <button type="button" data-block="1" class="is-active" aria-pressed="true">Блок 1 · нед. 1–8</button>
-            <button type="button" data-block="2" aria-pressed="false">Блок 2 · нед. 10–17</button>
-            <button type="button" data-block="3" aria-pressed="false">Блок 3 · нед. 19–26</button>
-          </div>
-          <span class="block-bar__hint" id="blockHint">База и техника</span>
-        </div>
-
-        <section id="training" class="section section--training">
-          <div class="workout-head">
-            <div>
-              <p class="eyebrow">Зал · 70 минут</p>
-              <h2>Тренировка A <span class="h2sub">— жимы и квадрицепс</span></h2>
-            </div>
-            <span class="badge badge--accent">Верх груди · дельты · трицепс</span>
-          </div>
-          <div id="table-A"></div>
-          <div class="callout">Акцент на верхнюю часть груди и средние дельты. В жимах не гонитесь за весом: лопатки и амплитуда важнее цифры на тренажёре.</div>
-        </section>
-
-        <section id="training-b" class="section section--training">
-          <div class="workout-head">
-            <div>
-              <p class="eyebrow">Зал · 70 минут</p>
-              <h2>Тренировка B <span class="h2sub">— тяги и задняя цепь</span></h2>
-            </div>
-            <span class="badge badge--accent">Широчайшие · задние дельты · бицепс</span>
-          </div>
-          <div id="table-B"></div>
-          <div class="callout">Ширина спины делается тягами: тяните локтями вниз-назад, а не бицепсом. В конце добавьте 3×15–20 махов в стороны — это ваши боковые дельты.</div>
-        </section>
-
-        <section id="training-c" class="section section--training">
-          <div class="workout-head">
-            <div>
-              <p class="eyebrow">Дом · турник и пол · 50–60 минут</p>
-              <h2>Тренировка C <span class="h2sub">— только вес тела</span></h2>
-            </div>
-            <span class="badge badge--accent">Дельты · руки · пресс · ноги</span>
-          </div>
-          <div id="table-C"></div>
-          <div class="callout"><strong>Про плечи:</strong> без веса и резинок боковые дельты дома почти не нагрузить. Добавьте 3×15–20 махов гантелями в стороны в конце тренировок A и B в зале — это закроет слабое место.</div>
-        </section>
-      </div>
-
-      <section id="progression" class="section">
-        <p class="eyebrow">Как расти</p>
-        <h2>Прогрессия</h2>
-        <p class="section-lead">Одинаковые упражнения, разные схемы. Подсвеченная строка соответствует выбранному блоку выше.</p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Блок</th><th>Недели</th><th>Схема</th><th>Как повышать вес</th><th>RPE</th></tr>
-            </thead>
-            <tbody>
-              <tr data-row="1">
-                <td><strong>Блок 1</strong></td><td>1–8</td><td>3 подхода, 8–12</td>
-                <td>Дошли до верха диапазона во всех подходах → +2,5 кг (верх) / +5 кг (низ)</td><td>7–8</td>
-              </tr>
-              <tr data-row="2">
-                <td><strong>Блок 2</strong></td><td>10–17</td><td>4 подхода, 8–12</td>
-                <td>Тот же принцип; последний подход изоляции — до отказа</td><td>8–9</td>
-              </tr>
-              <tr data-row="3">
-                <td><strong>Блок 3</strong></td><td>19–26</td><td>1×4–6 + 2×8–10 (−10–15%)</td>
-                <td>+2,5 кг на тяжёлый подход раз в 1–2 недели</td><td>8–9</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout"><strong>Темп:</strong> 2–3 секунды вниз, 1 секунда вверх, без рывков. Разминка: 5 минут кардио + 2 лёгких подхода на первом упражнении. Вес тела дома прогрессируйте сложностью: пауза, медленный эксцентрик, выше опора, одна нога.</div>
-      </section>
-
-      <section id="nutrition" class="section">
-        <p class="eyebrow">Питание</p>
-        <h2>Фазы и калории</h2>
-        <p class="section-lead">Ориентир набора — 0,25–0,35 кг в неделю. Белок 2,2–2,5 г/кг, жиры ~1 г/кг, остальное — углеводы. Вода 2–2,5 л в день.</p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Фаза</th><th>Недели</th><th>Ккал</th><th>Белок</th><th>Жиры</th><th>Углеводы</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Набор</strong></td><td>1–12</td><td>2700–2800</td><td>180–190 г</td><td>80 г</td><td>300–330 г</td></tr>
-              <tr><td><strong>Набор+</strong></td><td>13–22</td><td>2900–3000</td><td>180–190 г</td><td>85 г</td><td>350–380 г</td></tr>
-              <tr><td><strong>Мини-сушка</strong></td><td>23–26</td><td>2350</td><td>185 г</td><td>65 г</td><td>250–260 г</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout">На сушке не убирайте силовые: вес в базовых упражнениях должен почти сохраниться. Уходят жир и вода, а не мышцы.</div>
-      </section>
-
-      <section id="menu" class="section">
-        <p class="eyebrow">Пример дня</p>
-        <h2>Меню на ~2700–2800 ккал</h2>
-        <p class="section-lead">Шесть приёмов пищи, готовить просто. Порции — ориентир: ±10% по калориям допустимо.</p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Приём</th><th>Время</th><th>Состав</th><th>Ккал</th><th>Б</th><th>Ж</th><th>У</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Завтрак</td><td>7:30</td><td>Овсянка 70 г + молоко 1,5% 200 мл + 2 яйца + банан</td><td>615</td><td>30</td><td>19</td><td>81</td></tr>
-              <tr><td>Перекус</td><td>11:00</td><td>Творог 5% 200 г + грецкие орехи 15 г + яблоко</td><td>410</td><td>34</td><td>19</td><td>29</td></tr>
-              <tr><td>Обед</td><td>14:00</td><td>Курица 180 г + рис 80 г (сухой) + овощи 200 г + оливковое масло 10 г</td><td>720</td><td>51</td><td>18</td><td>70</td></tr>
-              <tr><td>Перекус</td><td>17:00</td><td>Хлеб цельнозерновой 50 г + индейка 70 г + мёд 10 г</td><td>230</td><td>16</td><td>4</td><td>30</td></tr>
-              <tr><td>После тренировки</td><td>19:30</td><td>Протеин 30 г + банан</td><td>205</td><td>25</td><td>2</td><td>24</td></tr>
-              <tr><td>Ужин</td><td>21:00</td><td>Лосось 160 г + картофель 250 г + овощи + масло 5 г</td><td>595</td><td>39</td><td>24</td><td>55</td></tr>
-              <tr class="row-total"><td colspan="2">Итого</td><td>≈ 2700–2800 ккал</td><td>≈ 2775</td><td>195</td><td>86</td><td>289</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="muted">Значения округлены. Если вес растёт быстрее 0,4 кг в неделю — уберите 100–150 ккал из углеводов (рис, хлеб, банан).</p>
-      </section>
-
-      <section id="swaps" class="section">
-        <p class="eyebrow">Гибкость рациона</p>
-        <h2>Замены продуктов</h2>
-        <p class="section-lead">Меняйте компоненты, сохраняя белок и калории. Так план не надоест через две недели.</p>
-
-        <div class="swaps">
-          <div class="swap"><span class="swap__k">Белок</span><p>Курица · индейка · рыба · креветки · тофу + яйца</p></div>
-          <div class="swap"><span class="swap__k">Углеводы</span><p>Рис · гречка · макароны из твёрдых сортов · картофель</p></div>
-          <div class="swap"><span class="swap__k">Молочка</span><p>Творог · греческий йогурт · протеин</p></div>
-          <div class="swap"><span class="swap__k">Жиры</span><p>Орехи · авокадо · оливковое масло</p></div>
-        </div>
-
-        <h3 class="subhead">Добавки</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Добавка</th><th>Доза</th><th>Когда</th><th>Зачем</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Креатин моногидрат</td><td>5 г</td><td>Ежедневно, время не важно</td><td>Сила и объём мышц</td></tr>
-              <tr><td>Витамин D</td><td>2000 МЕ</td><td>Утром с едой</td><td>Гормоны, иммунитет</td></tr>
-              <tr><td>Омега-3</td><td>1–2 г</td><td>С едой</td><td>Восстановление, суставы</td></tr>
-              <tr><td>Кофеин</td><td>100–200 мг</td><td>За 30–40 мин до тренировки</td><td>Работоспособность</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="muted">Всё остальное — еда. Протеин — удобство, а не необходимость.</p>
-      </section>
-
-      <section id="dinner" class="section">
-        <p class="eyebrow">Практика</p>
-        <h2>Альтернативы ужину</h2>
-        <p class="section-lead">Оставляем гарнир (картофель 250 г или рис/гречка + овощи + 5 г масла ≈ 295 ккал) и меняем белковую часть — примерно на 300–400 ккал и 40 г белка.</p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Вариант</th><th>Порция</th><th>Ккал</th><th>Белок</th><th>Жиры</th><th>Комментарий</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Куриная грудка</td><td>200 г</td><td>330</td><td>46</td><td>7</td><td>База; фольга или гриль</td></tr>
-              <tr><td>Индейка (филе)</td><td>200 г</td><td>300</td><td>44</td><td>4</td><td>Добавить 10 г масла или авокадо</td></tr>
-              <tr><td>Треска, судак, минтай</td><td>300 г</td><td>240</td><td>54</td><td>2</td><td>Тощий белок — обязательно +жир</td></tr>
-              <tr><td>Скумбрия</td><td>150 г</td><td>370</td><td>30</td><td>26</td><td>Омега-3, 2–3 раза в неделю</td></tr>
-              <tr><td>Креветки</td><td>250 г</td><td>250</td><td>48</td><td>3</td><td>5 минут на сковороде</td></tr>
-              <tr><td>Тунец консервированный (в с/с)</td><td>2 банки, ~240 г</td><td>280</td><td>56</td><td>6</td><td>Дешёвый вариант, добавить овощи</td></tr>
-              <tr><td>Омлет: 4 яйца + творог 5%</td><td>100 г творога</td><td>400</td><td>37</td><td>25</td><td>1–2 раза в неделю, не чаще</td></tr>
-              <tr><td>Тофу + семечки</td><td>250 г + 10 г</td><td>380</td><td>40</td><td>26</td><td>Растительная альтернатива</td></tr>
-              <tr><td>Свинина (карбонад)</td><td>180 г</td><td>290</td><td>38</td><td>14</td><td>Нежирная часть, без сала</td></tr>
-              <tr><td>Творог 5% + орехи</td><td>250 г + 20 г</td><td>410</td><td>42</td><td>24</td><td>«Ленивый» ужин, казеин на ночь</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout">Если белковый вариант жирнее (скумбрия, свинина, яйца) — уберите масло из гарнира. Если белка больше 50 г (тунец, треска) — уменьшите гарнир на 30–50 г. Ужин — за 2–3 часа до сна.</div>
-      </section>
-
-      <section id="control" class="section">
-        <p class="eyebrow">Обратная связь</p>
-        <h2>Контроль и вес</h2>
-        <p class="section-lead">Оценивайте среднее за неделю и тренд за 3–4 недели. Одно измерение ничего не значит.</p>
-
+        <h3 class="subhead">Метрики</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -337,6 +367,7 @@
           </table>
         </div>
 
+        <h3 class="subhead">Что делать, если…</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -392,6 +423,22 @@
       </footer>
     </div>
   </main>
+
+  <div class="modal" id="programModal" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <div class="modal__head">
+        <button class="modal__back" type="button" id="modalBack" hidden>← Назад</button>
+        <div class="modal__titles">
+          <p class="eyebrow" id="modalKicker">Неделя</p>
+          <h2 id="modalTitle">Неделя 1</h2>
+        </div>
+        <button class="modal__close" type="button" id="modalClose" aria-label="Закрыть окно">×</button>
+      </div>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
 
   <div class="timer" id="timer" hidden aria-live="polite">
     <div class="timer__meta">
